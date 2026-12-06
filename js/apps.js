@@ -9,11 +9,11 @@ var LAUNCHER_ROWS = [
     {
         title: '',
         tiles: [
-            { name: 'Netflix',    id: 'org.tizen.netflix-app', color: '#e50914' },
-            { name: 'YouTube',    id: '9Ur5IzDKqV.TizenYouTube', color: '#ff0033' },
-            { name: 'Paramount+', id: 'rJyOSqC6Up.PPlusIntl', color: '#0064ff' },
-            { name: 'Disney+',    id: 'MCmYXNxgcu.DisneyPlus', color: '#1fb6c9' },
-            { name: 'RaiPlay',    id: '5im3FztIhW.RaiTVtizen', color: '#2f6fff' }
+            { name: 'Plex',        id: '3201512006963', color: '#e5a00d' },
+            { name: 'YouTube',     id: '9Ur5IzDKqV.TizenYouTube', color: '#ff0033' },
+            { name: 'Netflix',     id: '3201907018807', color: '#e50914' },
+            { name: 'Prime Video', id: '3201910019365', color: '#00a8e1' },
+            { name: 'Disney+',     id: '3201901017640', color: '#1fb6c9' }
         ]
     }
 ];
