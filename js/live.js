@@ -5,12 +5,41 @@
     var ROWS = 12;
     var mode = 'cats';          // cats | chans | play
     var cat = 0, chan = 0, catTop = 0, chanTop = 0, playing = -1;
-    var video = document.getElementById('player');
-    var info = document.getElementById('info');
+    var root = null, video = null, info = null;
     var infoTimer = null, failTimer = null, failCount = 0;
-    var C = window.LIVE_CATEGORIES || [];
+    var C = [];
 
     function el(id) { return document.getElementById(id); }
+
+    var CSS = '#live{position:fixed;left:0;top:0;width:1920px;height:1080px;background:#06070b;color:#e8eaf0;z-index:100;font-family:Arial,Helvetica,sans-serif}' +
+        '#live .col{position:absolute;top:60px}#live .head{font-size:30px;color:#8a8f9c;height:50px}' +
+        '#live .item{height:64px;line-height:64px;margin-bottom:6px;padding:0 24px;font-size:32px;background:#12151d;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+        '#live .item.sel{background:#1d2230}#live .item.focus{background:#e5a00d;color:#111}' +
+        '#live video{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#000;display:none}' +
+        '#live #info{position:absolute;left:60px;bottom:60px;font-size:40px;background:rgba(0,0,0,0.7);padding:14px 28px;border-radius:10px;display:none}' +
+        '#live #msg{position:absolute;left:60px;bottom:20px;font-size:24px;color:#8a8f9c}';
+
+    function build() {
+        var st = document.createElement('style');
+        st.innerHTML = CSS;
+        document.head.appendChild(st);
+        root = document.createElement('div');
+        root.id = 'live';
+        root.innerHTML = '<div class="col" style="left:60px;width:460px"><div class="head">Live TV</div><div id="catlist"></div></div>' +
+            '<div class="col" style="left:560px;width:1300px"><div class="head" id="chead"></div><div id="chanlist"></div></div>' +
+            '<video id="player"></video><div id="info"></div>' +
+            '<div id="msg">OK = open, Back = back. While watching: Up/Down = other channel.</div>';
+        document.body.appendChild(root);
+        video = el('player');
+        info = el('info');
+        video.addEventListener('playing', function () {
+            clearTimeout(failTimer);
+            showInfo(C[cat].channels[playing][0], false);
+        });
+        video.addEventListener('error', function () {
+            if (mode === 'play') { showInfo(C[cat].channels[playing][0] + ' - not working. Press Up/Down for another channel.', true); }
+        });
+    }
 
     function drawCats() {
         var h = '';
@@ -75,14 +104,6 @@
         redraw();
     }
 
-    video.addEventListener('playing', function () {
-        clearTimeout(failTimer);
-        showInfo(C[cat].channels[playing][0], false);
-    });
-    video.addEventListener('error', function () {
-        if (mode === 'play') { showInfo(C[cat].channels[playing][0] + ' - not working. Press Up/Down for another channel.', true); }
-    });
-
     function move(delta) {
         if (mode === 'cats') {
             cat = Math.max(0, Math.min(C.length - 1, cat + delta));
@@ -98,7 +119,14 @@
         redraw();
     }
 
+    function close() {
+        window.removeEventListener('keydown', onKey, true);
+        if (root && root.parentNode) { root.parentNode.removeChild(root); }
+        root = null;
+    }
+
     function onKey(e) {
+        e.stopPropagation();
         var k = e.keyCode;
         if (mode === 'play') {
             if (k === KEY.UP || k === KEY.CH_UP) { play(playing - 1); }
@@ -118,14 +146,19 @@
         }
         else if (k === KEY.BACK || k === 461 || k === KEY.BACKSPACE) {
             if (mode === 'chans') { mode = 'cats'; redraw(); }
-            else if (window.history.length > 1) { window.history.back(); }
-            else { try { tizen.application.getCurrentApplication().exit(); } catch (err) {} }
+            else { close(); }
         }
         else { return; }
         e.preventDefault();
     }
 
-    document.addEventListener('keydown', onKey);
-    if (!C.length) { el('catlist').innerHTML = '<div class="item">Channel list failed to load</div>'; }
-    else { redraw(); }
+    // Called by the launcher once channels.js is loaded.
+    window.openLiveTV = function () {
+        C = window.LIVE_CATEGORIES || [];
+        mode = 'cats'; cat = 0; chan = 0; catTop = 0; chanTop = 0; playing = -1;
+        build();
+        window.addEventListener('keydown', onKey, true);
+        if (!C.length) { el('catlist').innerHTML = '<div class="item">Channel list failed to load</div>'; }
+        else { redraw(); }
+    };
 })();

@@ -179,15 +179,25 @@
         }
     }
 
-    // Open another page of this module (e.g. live.html). Pinned to the same
-    // commit as apps.js/launcher.js so it is never stale.
+    // Live TV is an overlay inside this page: load its two files pinned to
+    // the same commit as this script, then open it.
+    function loadScript(src, done) {
+        var el = document.createElement('script');
+        el.src = src; el.onload = done;
+        el.onerror = function () { showToast('Could not load Live TV'); };
+        document.body.appendChild(el);
+    }
+
     function openPage(page) {
+        if (page !== 'live') { return; }
         var sha = '';
         try { sha = localStorage.getItem('home-launcher-sha') || ''; } catch (e) { /* private mode */ }
-        if (!onTv) { showToast('(browser preview) would open ' + page); return; }
-        location.href = /^[0-9a-f]{40}$/.test(sha)
-            ? 'https://cdn.jsdelivr.net/gh/shinseijaran/tv-launcher@' + sha + '/' + page
-            : page;
+        var base = /^[0-9a-f]{40}$/.test(sha) ? 'https://cdn.jsdelivr.net/gh/shinseijaran/tv-launcher@' + sha + '/' : '';
+        if (window.openLiveTV) { window.openLiveTV(); return; }
+        showToast('Loading Live TV...');
+        loadScript(base + 'js/channels.js', function () {
+            loadScript(base + 'js/live.js', function () { window.openLiveTV(); });
+        });
     }
 
     function launch(tile) {

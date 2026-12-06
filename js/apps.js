@@ -20,7 +20,7 @@ var LAUNCHER_ROWS = [
         title: '',
         tiles: [
             { name: 'HBO Max',     id: '3201601007230', color: '#7b2fff' },
-            { name: 'Live TV',     page: 'live.html', color: '#2ecc71' }
+            { name: 'Live TV',     page: 'live', color: '#2ecc71' }
         ]
     }
 ];
