@@ -35,6 +35,12 @@
         toastTimer = setTimeout(function () { el.className = ''; }, 2500);
     }
 
+    function pinnedBase() {
+        var sha = '';
+        try { sha = localStorage.getItem('home-launcher-sha') || ''; } catch (e) { /* private mode */ }
+        return /^[0-9a-f]{40}$/.test(sha) ? 'https://cdn.jsdelivr.net/gh/shinseijaran/tv-launcher@' + sha + '/' : '';
+    }
+
     function build() {
         var container = document.getElementById('rows');
         for (var r = 0; r < LAUNCHER_ROWS.length; r++) {
@@ -62,6 +68,13 @@
                     logo.className = 'tile-logo tile-wordmark';
                     logo.innerHTML = t.wordmark;
                     logo.style.color = brand;
+                } else if (t.logoFile) {
+                    // Logo file kept in this repo (e.g. assets/disney-plus.svg), pinned to this commit.
+                    logo.className = 'tile-logo tile-mask';
+                    var fsrc = pinnedBase() + t.logoFile;
+                    logo.style.webkitMaskImage = 'url(' + fsrc + ')';
+                    logo.style.maskImage = 'url(' + fsrc + ')';
+                    logo.style.backgroundColor = brand;
                 } else {
                     logo.className = 'tile-logo tile-mask';
                     var src = t.tabler
@@ -111,7 +124,7 @@
     // 401 to requests from the TV itself, so apps are opened by the module's
     // background service (service/service.js), which TizenBrew runs with
     // tizen access. The small status line bottom-left shows what happened.
-    var BUILD = 10;
+    var BUILD = 11;
     var SERVICE = 'http://127.0.0.1:8086';
     var report = {};
 

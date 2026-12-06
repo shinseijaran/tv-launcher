@@ -5,7 +5,7 @@
 //   curl "http://<TV_IP>:8086/apps?q=<name>"   (the launcher's own service)
 // "color" is the brand colour shown as the tile's glow and top bar.
 // Max 5 tiles per row fit on screen.
-// Logo: "logo" = Simple Icons slug, "tabler" = Tabler icon name, "wordmark" = text.
+// Logo: "logo" = Simple Icons slug, "tabler" = Tabler icon name, "wordmark" = text, "logoFile" = SVG in this repo.
 var LAUNCHER_ROWS = [
     {
         title: '',
@@ -14,7 +14,7 @@ var LAUNCHER_ROWS = [
             { name: 'TizenTube',   id: 'xvvl3S1bvH.TizenBrewStandalone', hint: 'Press Back twice, then OK on TizenTube', logo: 'youtube', color: '#ff0033' },
             { name: 'Netflix',     id: '3201907018807', logo: 'netflix', color: '#e50914' },
             { name: 'Prime Video', id: '3201910019365', logo: 'primevideo', color: '#00a8e1' },
-            { name: 'Disney+',     id: '3201901017640', wordmark: 'Disney+', color: '#1fb6c9' }
+            { name: 'Disney+',     id: '3201901017640', logoFile: 'assets/disney-plus.svg', color: '#1fb6c9' }
         ]
     },
     {
