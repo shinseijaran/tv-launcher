@@ -67,7 +67,7 @@
                 } else {
                     tile.setAttribute('data-app', t.id);
                     if (t.module) { tile.setAttribute('data-module', JSON.stringify(t.module)); }
-                    if (t.back) { tile.setAttribute('data-back', '1'); }
+                    if (t.hint) { tile.setAttribute('data-hint', t.hint); }
                 }
                 tile.setAttribute('data-name', t.name);
 
@@ -99,7 +99,7 @@
     // 401 to requests from the TV itself, so apps are opened by the module's
     // background service (service/service.js), which TizenBrew runs with
     // tizen access. The small status line bottom-left shows what happened.
-    var BUILD = 7;
+    var BUILD = 8;
     var SERVICE = 'http://127.0.0.1:8086';
     var report = {};
 
@@ -184,11 +184,8 @@
             openUrl(tile.getAttribute('data-url'), appName);
             return;
         }
-        if (tile.hasAttribute('data-back')) {
-            // TizenBrew is already running (this page is inside it): go back to its module list.
-            if (!onTv) { showToast('(browser preview) would go back to TizenBrew'); return; }
-            showToast('Opening TizenBrew...');
-            history.back();
+        if (tile.hasAttribute('data-hint')) {
+            showToast(tile.getAttribute('data-hint'));
             return;
         }
         if (!onTv) {
