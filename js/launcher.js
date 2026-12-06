@@ -57,11 +57,21 @@
                 bar.className = 'tile-bar';
                 bar.style.backgroundColor = brand;
                 tile.appendChild(bar);
-                var initial = document.createElement('div');
-                initial.className = 'tile-initial';
-                initial.style.color = brand;
-                initial.innerHTML = t.name.charAt(0);
-                tile.appendChild(initial);
+                var logo = document.createElement('div');
+                if (t.wordmark) {
+                    logo.className = 'tile-logo tile-wordmark';
+                    logo.innerHTML = t.wordmark;
+                    logo.style.color = brand;
+                } else {
+                    logo.className = 'tile-logo tile-mask';
+                    var src = t.tabler
+                        ? 'https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/' + t.tabler + '.svg'
+                        : 'https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/' + t.logo + '.svg';
+                    logo.style.webkitMaskImage = 'url(' + src + ')';
+                    logo.style.maskImage = 'url(' + src + ')';
+                    logo.style.backgroundColor = brand;
+                }
+                tile.appendChild(logo);
                 if (t.page !== undefined) {
                     tile.setAttribute('data-page', t.page);
                 } else if (t.url !== undefined) {
@@ -101,7 +111,7 @@
     // 401 to requests from the TV itself, so apps are opened by the module's
     // background service (service/service.js), which TizenBrew runs with
     // tizen access. The small status line bottom-left shows what happened.
-    var BUILD = 9;
+    var BUILD = 10;
     var SERVICE = 'http://127.0.0.1:8086';
     var report = {};
 

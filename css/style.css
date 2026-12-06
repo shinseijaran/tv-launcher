@@ -13,14 +13,14 @@ html, body {
 
 #header {
     position: absolute;
-    top: 80px;
+    top: 40px;
     left: 120px;
     right: 120px;
-    height: 200px;
+    height: 160px;
 }
 
 #clock {
-    font-size: 150px;
+    font-size: 100px;
     font-weight: 200;
     line-height: 1;
     letter-spacing: -2px;
@@ -32,21 +32,21 @@ html, body {
 }
 
 #date {
-    margin-top: 14px;
-    font-size: 36px;
+    margin-top: 8px;
+    font-size: 30px;
     color: #39ff14;
     letter-spacing: 1px;
 }
 
 #rows {
     position: absolute;
-    top: 400px;
+    top: 270px;
     left: 120px;
     right: 120px;
 }
 
 .row {
-    margin-bottom: 50px;
+    margin-bottom: 40px;
     white-space: nowrap;
 }
 
@@ -65,7 +65,7 @@ html, body {
     vertical-align: top;
     box-sizing: border-box;
     width: 312px;
-    height: 400px;
+    height: 300px;
     margin-right: 30px;
     border-radius: 22px;
     position: relative;
@@ -89,22 +89,39 @@ html, body {
     height: 10px;
 }
 
-/* Big brand-coloured initial. */
-.tile-initial {
+/* Logo area: Simple Icons / Tabler logo in the brand colour via CSS mask. */
+.tile-logo {
     position: absolute;
     top: 50px;
     left: 30px;
-    font-size: 190px;
+    right: 30px;
+    height: 130px;
+}
+
+.tile-mask {
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: left center;
+    mask-position: left center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+.tile-wordmark {
+    font-size: 64px;
     font-weight: bold;
-    line-height: 1;
+    font-style: italic;
+    line-height: 130px;
+    letter-spacing: -1px;
+    white-space: nowrap;
 }
 
 .tile-name {
     position: absolute;
     left: 30px;
     right: 20px;
-    bottom: 30px;
-    font-size: 40px;
+    bottom: 28px;
+    font-size: 38px;
     font-weight: bold;
     color: #fff;
 }
@@ -125,7 +142,7 @@ html, body {
 #toast {
     position: absolute;
     left: 50%;
-    bottom: 60px;
+    bottom: 70px;
     width: 900px;
     margin-left: -450px;
     padding: 20px 0;
@@ -148,8 +165,8 @@ html, body {
     position: absolute;
     left: 120px;
     right: 120px;
-    bottom: 18px;
-    font-size: 22px;
+    bottom: 14px;
+    font-size: 20px;
     color: #6b7080;
     white-space: nowrap;
     overflow: hidden;

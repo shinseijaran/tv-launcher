@@ -5,22 +5,23 @@
 //   curl "http://<TV_IP>:8086/apps?q=<name>"   (the launcher's own service)
 // "color" is the brand colour shown as the tile's glow and top bar.
 // Max 5 tiles per row fit on screen.
+// Logo: "logo" = Simple Icons slug, "tabler" = Tabler icon name, "wordmark" = text.
 var LAUNCHER_ROWS = [
     {
         title: '',
         tiles: [
-            { name: 'Plex',        id: '3201512006963', color: '#e5a00d' },
-            { name: 'TizenTube',   id: 'xvvl3S1bvH.TizenBrewStandalone', hint: 'Press Back twice, then OK on TizenTube', color: '#ff0033' },
-            { name: 'Netflix',     id: '3201907018807', color: '#e50914' },
-            { name: 'Prime Video', id: '3201910019365', color: '#00a8e1' },
-            { name: 'Disney+',     id: '3201901017640', color: '#1fb6c9' }
+            { name: 'Plex',        id: '3201512006963', logo: 'plex', color: '#e5a00d' },
+            { name: 'TizenTube',   id: 'xvvl3S1bvH.TizenBrewStandalone', hint: 'Press Back twice, then OK on TizenTube', logo: 'youtube', color: '#ff0033' },
+            { name: 'Netflix',     id: '3201907018807', logo: 'netflix', color: '#e50914' },
+            { name: 'Prime Video', id: '3201910019365', logo: 'primevideo', color: '#00a8e1' },
+            { name: 'Disney+',     id: '3201901017640', wordmark: 'Disney+', color: '#1fb6c9' }
         ]
     },
     {
         title: '',
         tiles: [
-            { name: 'HBO Max',     id: '3201601007230', color: '#7b2fff' },
-            { name: 'Live TV',     page: 'live', color: '#2ecc71' }
+            { name: 'HBO Max',     id: '3201601007230', logo: 'hbomax', color: '#7b2fff' },
+            { name: 'Live TV',     page: 'live', tabler: 'device-tv', color: '#2ecc71' }
         ]
     }
 ];
