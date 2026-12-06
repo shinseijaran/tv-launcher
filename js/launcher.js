@@ -62,7 +62,9 @@
                 initial.style.color = brand;
                 initial.innerHTML = t.name.charAt(0);
                 tile.appendChild(initial);
-                if (t.url !== undefined) {
+                if (t.page !== undefined) {
+                    tile.setAttribute('data-page', t.page);
+                } else if (t.url !== undefined) {
                     tile.setAttribute('data-url', t.url);
                 } else {
                     tile.setAttribute('data-app', t.id);
@@ -99,7 +101,7 @@
     // 401 to requests from the TV itself, so apps are opened by the module's
     // background service (service/service.js), which TizenBrew runs with
     // tizen access. The small status line bottom-left shows what happened.
-    var BUILD = 8;
+    var BUILD = 9;
     var SERVICE = 'http://127.0.0.1:8086';
     var report = {};
 
@@ -177,9 +179,24 @@
         }
     }
 
+    // Open another page of this module (e.g. live.html). Pinned to the same
+    // commit as apps.js/launcher.js so it is never stale.
+    function openPage(page) {
+        var sha = '';
+        try { sha = localStorage.getItem('home-launcher-sha') || ''; } catch (e) { /* private mode */ }
+        if (!onTv) { showToast('(browser preview) would open ' + page); return; }
+        location.href = /^[0-9a-f]{40}$/.test(sha)
+            ? 'https://cdn.jsdelivr.net/gh/shinseijaran/tv-launcher@' + sha + '/' + page
+            : page;
+    }
+
     function launch(tile) {
         var appId = tile.getAttribute('data-app');
         var appName = tile.getAttribute('data-name');
+        if (tile.hasAttribute('data-page')) {
+            openPage(tile.getAttribute('data-page'));
+            return;
+        }
         if (tile.hasAttribute('data-url')) {
             openUrl(tile.getAttribute('data-url'), appName);
             return;

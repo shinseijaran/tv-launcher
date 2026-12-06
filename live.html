@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Live TV</title>
+<style>
+html, body { margin: 0; height: 100%; background: #06070b; color: #e8eaf0; font-family: Arial, Helvetica, sans-serif; overflow: hidden; }
+#cats { position: absolute; left: 60px; top: 60px; width: 460px; }
+#chans { position: absolute; left: 560px; top: 60px; width: 1300px; }
+.head { font-size: 30px; color: #8a8f9c; height: 50px; }
+.item { height: 64px; line-height: 64px; margin-bottom: 6px; padding: 0 24px; font-size: 32px; background: #12151d; border-radius: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item.sel { background: #1d2230; }
+.item.focus { background: #e5a00d; color: #111; }
+#player { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #000; display: none; }
+#info { position: absolute; left: 60px; bottom: 60px; font-size: 40px; background: rgba(0,0,0,0.7); padding: 14px 28px; border-radius: 10px; display: none; }
+#msg { position: absolute; left: 60px; bottom: 20px; font-size: 24px; color: #8a8f9c; }
+</style>
+</head>
+<body>
+<div id="cats"><div class="head">Live TV</div><div id="catlist"></div></div>
+<div id="chans"><div class="head" id="chead"></div><div id="chanlist"></div></div>
+<video id="player"></video>
+<div id="info"></div>
+<div id="msg">OK = open, Back = back. While watching: Up/Down = other channel.</div>
+<script>
+(function () {
+    var REPO = 'shinseijaran/tv-launcher';
+    var sha = '';
+    try { sha = localStorage.getItem('home-launcher-sha') || ''; } catch (e) {}
+    var base = /^[0-9a-f]{40}$/.test(sha) ? 'https://cdn.jsdelivr.net/gh/' + REPO + '@' + sha + '/' : '';
+    function add(src, done) {
+        var s = document.createElement('script');
+        s.src = src; s.onload = done; s.onerror = done;
+        document.body.appendChild(s);
+    }
+    add(base + 'js/channels.js', function () { add(base + 'js/live.js', function () {}); });
+})();
+</script>
+</body>
+</html>

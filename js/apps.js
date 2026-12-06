@@ -15,5 +15,12 @@ var LAUNCHER_ROWS = [
             { name: 'Prime Video', id: '3201910019365', color: '#00a8e1' },
             { name: 'Disney+',     id: '3201901017640', color: '#1fb6c9' }
         ]
+    },
+    {
+        title: '',
+        tiles: [
+            { name: 'HBO Max',     id: '3201601007230', color: '#7b2fff' },
+            { name: 'Live TV',     page: 'live.html', color: '#2ecc71' }
+        ]
     }
 ];
