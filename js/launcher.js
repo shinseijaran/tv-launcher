@@ -112,19 +112,20 @@
 
     // TizenBrew starts the service when the module opens, so the first
     // requests can arrive before it is listening: retry a few times.
-    function launchViaService(appId, appName, attempt) {
+    function launchViaService(appId, appName, attempt, moduleJson) {
         var xhr = new XMLHttpRequest();
         function retry(why) {
             if (attempt < 6) {
                 note('service', why + ', retry ' + (attempt + 1));
-                setTimeout(function () { launchViaService(appId, appName, attempt + 1); }, 1500);
+                setTimeout(function () { launchViaService(appId, appName, attempt + 1, moduleJson); }, 1500);
             } else {
                 note('service', why + ' - restart the TV to start it');
                 showToast('Could not open ' + appName + ' (launch service not running)');
             }
         }
         xhr.open('GET', SERVICE + '/launch?id=' + encodeURIComponent(appId) +
-            '&name=' + encodeURIComponent(appName), true);
+            '&name=' + encodeURIComponent(appName) +
+            (moduleJson ? '&module=' + encodeURIComponent(moduleJson) : ''), true);
         xhr.timeout = 20000;
         xhr.onload = function () {
             var r = null;
@@ -188,7 +189,7 @@
         showToast('Opening ' + appName + '...');
         report = {};
         note('service', 'asked for ' + appName);
-        launchViaService(appId, appName, 0);
+        launchViaService(appId, appName, 0, tile.getAttribute('data-module'));
     }
 
     // Called when the remote's Back key is pressed on the launcher.

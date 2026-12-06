@@ -20,7 +20,7 @@
     var urlLib = require('url');
 
     var PORT = 8086;
-    var BUILD = 1;
+    var BUILD = 2;
     var hasTizen = typeof tizen !== 'undefined' && !!tizen && !!tizen.application;
 
     // getAppsInfo is slow on a TV (hundreds of entries), so it runs once and
@@ -91,6 +91,19 @@
         }
     }
 
+    // Opens a TizenBrew module (for example TizenTube) through the TizenBrew app.
+    function launchModule(id, moduleJson, cb) {
+        try {
+            var control = new tizen.ApplicationControl(
+                'http://tizen.org/appcontrol/operation/default', null, null, null,
+                [new tizen.ApplicationControlData('moduleData', [moduleJson])]);
+            tizen.application.launchAppControl(control, id, function () { cb({ ok: true, id: id, module: true }); },
+                function (e) { cb({ ok: false, error: 'module launch: ' + ((e && e.name) || 'error') }); });
+        } catch (e) {
+            cb({ ok: false, error: 'module launch threw: ' + (e.message || '') });
+        }
+    }
+
     function launch(id, name, cb) {
         if (!hasTizen) {
             cb({ ok: false, error: 'tizen API not available in service' });
@@ -128,6 +141,7 @@
         var parsed = urlLib.parse(req.url, true);
         var q = parsed.query || {};
         if (parsed.pathname === '/launch') {
+            if (q.module) { launchModule(String(q.id || ''), String(q.module), function (result) { send(res, result); }); return; }
             launch(String(q.id || ''), String(q.name || ''), function (result) { send(res, result); });
             return;
         }
