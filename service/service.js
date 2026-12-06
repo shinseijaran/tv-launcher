@@ -20,7 +20,7 @@
     var urlLib = require('url');
 
     var PORT = 8086;
-    var BUILD = 2;
+    var BUILD = 3;
     var hasTizen = typeof tizen !== 'undefined' && !!tizen && !!tizen.application;
 
     // getAppsInfo is slow on a TV (hundreds of entries), so it runs once and
@@ -93,15 +93,33 @@
 
     // Opens a TizenBrew module (for example TizenTube) through the TizenBrew app.
     function launchModule(id, moduleJson, cb) {
-        try {
-            var control = new tizen.ApplicationControl(
-                'http://tizen.org/appcontrol/operation/default', null, null, null,
-                [new tizen.ApplicationControlData('moduleData', [moduleJson])]);
-            tizen.application.launchAppControl(control, id, function () { cb({ ok: true, id: id, module: true }); },
-                function (e) { cb({ ok: false, error: 'module launch: ' + ((e && e.name) || 'error') }); });
-        } catch (e) {
-            cb({ ok: false, error: 'module launch threw: ' + (e.message || '') });
+        // TizenBrew is already running (this launcher is inside it) and ignores a
+        // second launch, so close it first, then start it again with the module.
+        function go() {
+            try {
+                var control = new tizen.ApplicationControl(
+                    'http://tizen.org/appcontrol/operation/default', null, null, null,
+                    [new tizen.ApplicationControlData('moduleData', [moduleJson])]);
+                tizen.application.launchAppControl(control, id, function () { cb({ ok: true, id: id, module: true }); },
+                    function (e) { cb({ ok: false, error: 'module launch: ' + ((e && e.name) || 'error') }); });
+            } catch (e) {
+                cb({ ok: false, error: 'module launch threw: ' + (e.message || '') });
+            }
         }
+        var killed = false;
+        try {
+            tizen.application.getAppsContext(function (ctxs) {
+                for (var i = 0; i < ctxs.length; i++) {
+                    if (ctxs[i].appId === id) {
+                        killed = true;
+                        tizen.application.kill(ctxs[i].id, function () { setTimeout(go, 1200); },
+                            function () { setTimeout(go, 300); });
+                        return;
+                    }
+                }
+                go();
+            }, function () { go(); });
+        } catch (e) { go(); }
     }
 
     function launch(id, name, cb) {
